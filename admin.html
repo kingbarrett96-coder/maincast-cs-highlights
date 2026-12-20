@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101116"><title>Admin · Maincast CS Highlights</title>
+<style>
+:root{--bg:#101116;--panel:#191b22;--muted:#a5a7b0;--orange:#ff8b26;--line:#30323b;--green:#48c78e;--red:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3a2518 0,transparent 44%),var(--bg);color:#f6f6f7;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:32px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:26px}.brand{font-size:22px;font-weight:950}.brand span{color:var(--orange)}a{color:#ffad55}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}.muted{color:var(--muted)}h1{font-size:clamp(24px,4vw,34px);margin:0 0 6px}h2{font-size:20px;margin:0 0 16px}.hidden{display:none!important}
+label{display:block;color:#d4d4da;font-size:13px;font-weight:700;margin-bottom:7px}input,select,textarea{display:block;width:100%;background:#101116;border:1px solid #3a3d48;color:white;border-radius:9px;padding:11px 12px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--orange)}textarea{min-height:95px;resize:vertical}.field{margin-bottom:15px}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.checks{display:flex;gap:22px;flex-wrap:wrap;margin:9px 0 16px}.checks label{display:flex;align-items:center;gap:8px;margin:0}.checks input{width:auto;accent-color:var(--orange)}
+button{border:0;border-radius:9px;padding:11px 16px;cursor:pointer;font:700 14px system-ui}.primary{background:var(--orange);color:#17120d}.secondary{background:#30323b;color:white}.danger{background:#54252a;color:#ffd8dc}.status{padding:11px 13px;border-radius:9px;margin-top:12px;background:#252832;color:#d2d4db;white-space:pre-wrap}.status.good{border:1px solid #276b4e;color:#a7f3ce}.status.bad{border:1px solid #78383d;color:#ffb5b5}
+.layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px}.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.day{padding:12px 5px;background:#242630;border:1px solid var(--line);color:#f3f3f5}.day.active{border-color:var(--orange);background:#382417}.clip-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.small{font-size:12px;color:var(--muted)}.actions{display:flex;gap:9px;flex-wrap:wrap}.hint{font-size:13px;color:var(--muted);margin:10px 0 0}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.days{grid-template-columns:repeat(7,minmax(0,1fr))}}@media(max-width:520px){.row{grid-template-columns:1fr}.days{grid-template-columns:repeat(5,minmax(0,1fr))}.wrap{padding:22px 13px 45px}}
+</style>
+<script src="./config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head><body><div class="wrap">
+<div class="top"><div class="brand">MAINCAST <span>CS HIGHLIGHTS</span> <span class="muted">/ ADMIN</span></div><a href="./">← До календаря</a></div>
+<section id="config-warning" class="card hidden"><h2>Потрібно підключити Supabase</h2><p class="muted">У файлі <code>config.js</code> мають бути Project URL і publishable key. Не використовуйте secret або service_role key у браузері.</p></section>
+<section id="login-card" class="card"><h1>Вхід адміністратора</h1><p class="muted">Увійди за email і паролем свого Supabase-користувача.</p><form id="login-form"><div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">Пароль</label><input id="password" type="password" autocomplete="current-password" required></div><button class="primary" type="submit">Увійти</button></form><div id="login-status" class="status hidden"></div></section>
+<section id="app" class="hidden">
+<div class="card clip-head"><div><h1>Керування хайлайтами</h1><p id="who" class="muted"></p></div><div class="actions"><button class="secondary" id="refresh">Оновити</button><button class="secondary" id="logout">Вийти</button></div></div>
+<div class="layout"><aside class="card"><h2>Віконця календаря</h2><div class="days" id="days"></div><p class="hint">Обери день, щоб змінити його відео та опис.</p></aside>
+<section class="card"><div class="clip-head"><div><h2 id="edit-title">День 01</h2><div id="record-status" class="small"></div></div><span class="small">Зміни зберігаються одразу в базі даних</span></div>
+<form id="clip-form">
+<div class="field"><label for="title">Назва хайлайту</label><input id="title" maxlength="140" placeholder="Наприклад: NAVI — неймовірний клатч" required></div>
+<div class="row"><div class="field"><label for="source_type">Тип джерела</label><select id="source_type"><option value="twitch">Twitch Clip</option><option value="youtube">YouTube</option><option value="mp4">MP4 відео</option><option value="link">Зовнішнє посилання</option></select></div><div class="field"><label for="source_url">Посилання</label><input id="source_url" type="url" placeholder="https://..." ></div></div>
+<div class="field"><label for="description">Опис</label><textarea id="description" maxlength="2000" placeholder="Короткий опис моменту, турніру, команд..."></textarea></div>
+<div class="field"><label for="available_at">Дата й час відкриття (за Києвом)</label><input id="available_at" type="datetime-local"><p class="hint">Залиш порожнім, щоб кліп був доступний одразу. Дата обробляється браузером у твоєму часовому поясі.</p></div>
+<div class="checks"><label><input id="is_hidden" type="checkbox"> Приховати кліп</label></div>
+<div class="actions"><button class="primary" type="submit">Зберегти зміни</button><button class="secondary" type="button" id="clear">Очистити поля</button></div>
+</form><div id="save-status" class="status hidden"></div>
+<p class="hint">Коди доступу для окремих віконець додамо наступним етапом через серверну перевірку. Не публікуй приватні коди в описі або посиланні.</p>
+</section></div></section>
+</div>
+<script>
+(() => {
+const cfg=window.MCH_CONFIG||{};
+const hasConfig=!!(cfg.supabaseUrl&&cfg.publishableKey&&window.supabase);
+const el=id=>document.getElementById(id);
+if(!hasConfig){el("config-warning").classList.remove("hidden");el("login-card").classList.add("hidden");return;}
+const db=window.supabase.createClient(cfg.supabaseUrl,cfg.publishableKey);
+let selectedDay=1, rows=[];
+function notice(node,message,type=""){node.textContent=message;node.className="status"+(type?" "+type:"");node.classList.remove("hidden")}
+function hide(node){node.classList.add("hidden")}
+async function verifyAdmin(){const {data,error}=await db.rpc("is_admin");if(error)throw error;if(data!==true)throw new Error("Цей обліковий запис ще не має прав адміністратора.");}
+function renderDays(){const host=el("days");host.innerHTML="";for(let d=1;d<=31;d++){const b=document.createElement("button");b.type="button";b.textContent=String(d).padStart(2,"0");b.className="day"+(selectedDay===d?" active":"");b.addEventListener("click",()=>{selectedDay=d;renderDays();fillForm()});host.appendChild(b)}}
+function current(){return rows.find(r=>Number(r.day)===selectedDay)||{day:selectedDay,title:"День "+String(selectedDay).padStart(2,"0"),description:"",source_type:"twitch",source_url:"",available_at:null,is_hidden:false,requires_code:false}}
+function fillForm(){const c=current();el("edit-title").textContent="День "+String(selectedDay).padStart(2,"0");el("title").value=c.title||"";el("source_type").value=c.source_type||"twitch";el("source_url").value=c.source_url||"";el("description").value=c.description||"";el("available_at").value=c.available_at?(()=>{const d=new Date(c.available_at);const pad=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes())})():"";el("is_hidden").checked=!!c.is_hidden;el("record-status").textContent=rows.some(r=>Number(r.day)===selectedDay)?"Запис є в базі даних":"Новий слот (збережеться як новий запис)";hide(el("save-status"))}
+async function loadRows(){const {data,error}=await db.from("clips").select("day,title,description,source_type,source_url,available_at,is_hidden,requires_code").order("day");if(error)throw error;rows=data||[];renderDays();fillForm()}
+async function enter(user){await verifyAdmin();el("login-card").classList.add("hidden");el("app").classList.remove("hidden");el("who").textContent="Увійшов як "+(user.email||"адміністратор");await loadRows()}
+el("login-form").addEventListener("submit",async e=>{e.preventDefault();const button=e.submitter;button.disabled=true;hide(el("login-status"));try{const {data,error}=await db.auth.signInWithPassword({email:el("email").value.trim(),password:el("password").value});if(error)throw error;await enter(data.user)}catch(err){notice(el("login-status"),err.message||"Не вдалося увійти.","bad");await db.auth.signOut()}finally{button.disabled=false}});
+el("clip-form").addEventListener("submit",async e=>{e.preventDefault();const button=e.submitter;button.disabled=true;try{const title=el("title").value.trim(),source_url=el("source_url").value.trim();if(source_url&&!/^https?:\/\//i.test(source_url))throw new Error("Посилання має починатися з https:// або http://");const local=el("available_at").value;const payload={day:selectedDay,title,description:el("description").value.trim(),source_type:el("source_type").value,source_url,available_at:local?new Date(local).toISOString():null,is_hidden:el("is_hidden").checked};const {data,error}=await db.from("clips").upsert(payload,{onConflict:"day"}).select("day,title,description,source_type,source_url,available_at,is_hidden,requires_code").single();if(error)throw error;rows=rows.filter(r=>Number(r.day)!==selectedDay).concat(data);notice(el("save-status"),"День "+selectedDay+" успішно збережено.","good");el("record-status").textContent="Запис збережено в базі даних";}catch(err){notice(el("save-status"),err.message||"Не вдалося зберегти зміни.","bad")}finally{button.disabled=false}});
+el("clear").addEventListener("click",()=>{el("title").value="";el("source_url").value="";el("description").value="";el("available_at").value="";el("is_hidden").checked=false});
+el("refresh").addEventListener("click",async()=>{try{await loadRows();notice(el("save-status"),"Список оновлено.","good")}catch(err){notice(el("save-status"),err.message,"bad")}});
+el("logout").addEventListener("click",async()=>{await db.auth.signOut();el("app").classList.add("hidden");el("login-card").classList.remove("hidden")});
+(async()=>{const {data}=await db.auth.getSession();if(data.session){try{await enter(data.session.user)}catch(err){notice(el("login-status"),err.message||"Немає прав адміністратора.","bad");el("login-card").classList.remove("hidden");await db.auth.signOut()}}})();
+})();
+</script></body></html>
