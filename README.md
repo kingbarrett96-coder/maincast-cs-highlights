@@ -1,25 +1,26 @@
 # Maincast CS Highlights
 
-Статичний стартовий сайт календаря на 31 CS2-кліп.
+Публічний календар із 31 віконцем для CS2-хайлайтів.
 
-## Деплой на Cloudflare Pages
-1. У Cloudflare відкрий **Workers & Pages**.
-2. Обери **Create application** → **Pages** → **Import an existing Git repository**.
-3. Підключи GitHub і вибери \`kingbarrett96-coder/maincast-cs-highlights\`.
-4. Production branch: \`main\`.
-5. Framework preset: **None**.
-6. Build command: \`exit 0\` (для сайту без кроку збірки).
-7. Build output directory: \`.\` (корінь репозиторію, де лежить \`index.html\`).
-8. Натисни **Save and Deploy**.
+## Поточна структура
+- \`index.html\` — клієнтська сторінка календаря.
+- \`clips.json\` — початкові демонстраційні дані.
+- \`supabase/schema.sql\` — початкова схема БД, політики RLS та 31 слот.
 
-## Налаштування кліпів
-Відкрий \`clips.json\` та заміни назви, типи джерела, посилання й описи. Доступні типи:
-- \`twitch\` — Twitch Clip URL
-- \`youtube\` — YouTube URL
-- \`mp4\` — пряме посилання на MP4
-- \`link\` — зовнішня сторінка
+## Supabase setup
+1. Створи Supabase-проєкт на Free plan.
+2. Відкрий SQL Editor → New query.
+3. Скопіюй і виконай увесь файл \`supabase/schema.sql\`.
+4. У Authentication створи користувача адміністратора (email + password).
+5. Після створення користувача додай його UUID у \`public.admin_users\` через SQL Editor:
+   \`insert into public.admin_users (user_id) values ('AUTH-USER-UUID');\`
+6. Для браузерного клієнта використовуй тільки Project URL і publishable key (\`sb_publishable_...\`). Ніколи не додавай secret key / service_role до HTML, GitHub або повідомлень.
 
-Twitch embed автоматично отримує поточний домен сторінки через параметр \`parent\`. Тому Twitch перевіряй на опублікованому HTTPS-домені, а не відкриваючи HTML як локальний файл.
+## Безпека
+- Public RLS policy дозволяє читати лише вже опубліковані, не приховані кліпи без коду.
+- Тільки користувачі з \`public.admin_users\` можуть створювати, редагувати й видаляти кліпи.
+- Коди доступу зберігаються окремо в схемі \`private\`; їхню перевірку треба виконувати серверною функцією, не відкривати хеші публічному клієнту.
+- Supabase Free projects можуть призупинятися після тижня низької активності.
 
-## Поточні межі
-Це перший публічний статичний реліз. Лічильник переглядів зберігається у браузері кожного відвідувача. Справжня приватна адмін-панель, коди доступу та спільне збереження змін потребують серверної автентифікації й бази даних; їх буде додано окремим наступним етапом. Не зберігай секретні коди у публічному \`clips.json\`.
+## Cloudflare
+Сайт зараз доступний на \`maincast-cs-highlights.kingbarrett96.workers.dev\`. У Worker автоматично використовується фактичний hostname у параметрі Twitch \`parent\`.
