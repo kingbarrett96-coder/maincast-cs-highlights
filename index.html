@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101116">
+<title>Maincast CS Highlights</title>
+<style>
+:root{--bg:#101116;--panel:#191b22;--muted:#a5a7b0;--orange:#ff8b26;--line:#30323b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3a2518 0,transparent 44%),var(--bg);color:#f6f6f7;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{max-width:1100px;margin:auto;padding:42px 22px 20px;text-align:center}.eyebrow{color:var(--orange);font-size:12px;font-weight:900;letter-spacing:.22em}.brand{font-weight:1000;letter-spacing:-.045em;font-size:clamp(32px,7vw,66px);line-height:1.05;margin:12px 0}.brand span{color:var(--orange)}.subtitle{color:#d4d4d8;font-size:13px;letter-spacing:.18em;font-weight:800}.intro{color:var(--muted);max-width:620px;margin:16px auto 0}
+.progress-wrap{max-width:850px;margin:24px auto 0;padding:0 22px}.progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:8px}.progress{height:7px;background:#2a2c34;border-radius:20px;overflow:hidden}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ed6b13,var(--orange));transition:width .2s}
+main{max-width:1100px;margin:28px auto 60px;padding:0 22px}.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.tile{min-height:125px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#22242c,#171920);color:white;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:.18s;position:relative;overflow:hidden}.tile:hover{transform:translateY(-3px);border-color:var(--orange);box-shadow:0 12px 30px #0007}.tile .num{font-size:31px;font-weight:950;line-height:1}.tile .caption{font-size:10px;letter-spacing:.15em;color:#aeb0b8;font-weight:800}.tile.opened{border-color:#a95a23;background:linear-gradient(145deg,#382417,#1d1b1c)}.tile.opened:after{content:"✓";position:absolute;right:10px;top:6px;color:var(--orange);font-weight:900}
+footer{text-align:center;color:#777985;font-size:12px;padding:24px;border-top:1px solid var(--line)}
+.overlay{position:fixed;inset:0;background:#050609ef;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.overlay.show{display:flex}.modal{width:min(900px,100%);background:#171920;border:1px solid #393b44;border-radius:16px;overflow:hidden;box-shadow:0 25px 90px #000b}.modal-head{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:16px 18px}.modal h2{font-size:19px;margin:0}.close{border:0;background:#30323b;color:white;border-radius:9px;font-size:22px;width:38px;height:38px;cursor:pointer}.player{aspect-ratio:16/9;background:#07080b;display:flex;align-items:center;justify-content:center}.player iframe,.player video{width:100%;height:100%;border:0}.placeholder{padding:25px;text-align:center;color:#c7c8ce}.modal-desc{padding:16px 18px;color:#b3b4bc;white-space:pre-wrap}a.external{color:#ffad55;font-weight:800}
+@media(max-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.tile{min-height:108px}}@media(max-width:440px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{min-height:100px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">MAINCAST PRESENTS</div><div class="brand">MAINCAST <span>CS HIGHLIGHTS</span></div><div class="subtitle">31 DAYS · 31 CLIPS · COUNTER-STRIKE 2</div><p class="intro">31 віконечко. 31 легендарний момент. Відкривай найкращі хайлайти зі світу Counter-Strike.</p></header>
+<div class="progress-wrap"><div class="progress-label"><span>ПЕРЕГЛЯНУТО</span><strong id="count">0 / 31</strong></div><div class="progress"><i id="bar"></i></div></div>
+<main><div class="grid" id="grid" aria-label="Календар Maincast CS Highlights"></div></main>
+<footer>MAINCAST CS HIGHLIGHTS · YOUR DAILY DOSE OF COUNTER-STRIKE</footer>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal"><div class="modal-head"><h2 id="modal-title">Хайлайт</h2><button class="close" id="close" aria-label="Закрити">×</button></div><div class="player" id="player"></div><div class="modal-desc" id="desc"></div></div></div>
+<script>
+const grid=document.getElementById("grid");
+const overlay=document.getElementById("overlay");
+const player=document.getElementById("player");
+const opened=new Set(JSON.parse(localStorage.getItem("mch-opened")||"[]"));
+let clips=[];
+function progress(){document.getElementById("count").textContent=opened.size+" / 31";document.getElementById("bar").style.width=(opened.size/31*100)+"%"}
+function makeTile(day){const b=document.createElement("button");b.className="tile"+(opened.has(day)?" opened":"");b.type="button";b.innerHTML='<span class="num">'+String(day).padStart(2,"0")+'</span><span class="caption">HIGHLIGHT</span>';b.addEventListener("click",()=>openClip(day));grid.appendChild(b)}
+function showFallback(c,message){player.innerHTML="";const box=document.createElement("div");box.className="placeholder";box.textContent=message+" ";if(c.url){const a=document.createElement("a");a.className="external";a.href=c.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Відкрити кліп на платформі ↗";box.appendChild(a)}player.appendChild(box)}
+function openClip(day){const c=clips.find(x=>Number(x.day)===day)||{day:day,title:"День "+day,url:"",description:""};opened.add(day);localStorage.setItem("mch-opened",JSON.stringify([...opened]));grid.children[day-1].classList.add("opened");progress();document.getElementById("modal-title").textContent=c.title||("День "+day);document.getElementById("desc").textContent=c.description||"";player.innerHTML="";const url=(c.url||"").trim();if(!url){showFallback(c,"Кліп для цього дня ще не додано.");}else if(c.type==="twitch"){const m=url.match(/(?:clips\.twitch\.tv\/|twitch\.tv\/[^/]+\/clip\/)([A-Za-z0-9_-]+)/);if(!m){showFallback(c,"Не вдалося розпізнати Twitch Clip URL.");}else{const f=document.createElement("iframe");f.src="https://clips.twitch.tv/embed?clip="+encodeURIComponent(m[1])+"&parent="+encodeURIComponent(location.hostname)+"&autoplay=false";f.allow="autoplay; fullscreen";f.allowFullscreen=true;player.appendChild(f);}}else if(c.type==="youtube"){const m=url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{6,})/);if(!m){showFallback(c,"Не вдалося розпізнати YouTube-посилання.");}else{const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+m[1]+"?autoplay=1";f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;player.appendChild(f);}}else if(c.type==="mp4"){const v=document.createElement("video");v.src=url;v.controls=true;v.autoplay=true;player.appendChild(v);}else{showFallback(c,"Цей момент відкривається на зовнішньому сайті.");}overlay.classList.add("show");}
+function close(){overlay.classList.remove("show");player.innerHTML="";}
+document.getElementById("close").addEventListener("click",close);overlay.addEventListener("click",e=>{if(e.target===overlay)close()});document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+async function init(){for(let d=1;d<=31;d++)makeTile(d);progress();try{const r=await fetch("./clips.json",{cache:"no-store"});if(!r.ok)throw new Error("clips.json is missing");clips=await r.json();}catch(e){console.warn("Clip list could not be loaded:",e);}}
+init();
+</script></body></html>
