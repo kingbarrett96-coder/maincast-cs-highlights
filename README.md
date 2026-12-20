@@ -1,34 +1,38 @@
 # Maincast CS Highlights
 
-31-day Counter-Strike 2 highlights calendar with a Supabase-backed admin page.
+Простий календар на 31 CS2-хайлайт. Без акаунтів, бази даних і адмін-панелі.
 
-## Files
-- \`index.html\` — public calendar.
-- \`admin.html\` — admin login and clip editor.
-- \`config.js\` — public Supabase Project URL and publishable key.
-- \`config.example.js\` — safe config template.
-- \`clips.json\` — optional fallback/demo data.
-- \`supabase/schema.sql\` — database schema and row-level security.
+## Як додавати або змінювати кліпи
+1. Відкрий файл [clips.json](./clips.json) у GitHub.
+2. Натисни ✏️ **Edit this file**.
+3. Зміни потрібний день: назву, тип джерела, посилання й опис.
+4. Натисни **Commit changes**.
+5. Cloudflare автоматично оновить сайт після нового commit.
 
-## Supabase configuration
-1. Copy \`config.example.js\` to \`config.js\`.
-2. Set \`supabaseUrl\` to your Supabase Project URL.
-3. Set \`publishableKey\` to your Supabase publishable key (\`sb_publishable_...\`) or legacy anon key.
-4. Do not put the secret or service_role key in the browser.
-5. Make sure your admin user UUID is present in \`public.admin_users\`.
+## Поля кліпу
+\`\`\`json
+{
+  "day": 1,
+  "title": "NAVI — неймовірний клатч",
+  "type": "twitch",
+  "url": "https://clips.twitch.tv/CLIP_SLUG",
+  "description": "Опис моменту, матчу або турніру.",
+  "availableAt": null,
+  "hidden": false
+}
+\`\`\`
 
-## Usage
-- Public calendar: \`/\`
-- Admin panel: \`/admin.html\`
-- Admin panel uses Supabase Auth email/password and calls \`public.is_admin()\`.
-- Public view reads only rows visible under the RLS select policy.
-- Admin can edit clip title, source type, URL, description, availability date, and hidden status.
+- \`day\` — номер віконця від 1 до 31.
+- \`title\` — назва кліпу.
+- \`type\` — \`twitch\`, \`youtube\`, \`mp4\` або \`link\`.
+- \`url\` — повне посилання на ролик.
+- \`description\` — короткий опис.
+- \`availableAt\` — дата/час відкриття в ISO 8601, наприклад \`2026-12-24T18:00:00+02:00\`. Залиш \`null\`, щоб кліп був доступний одразу.
+- \`hidden\` — \`true\`, щоб тимчасово приховати день; інакше \`false\`.
 
-## Twitch
-Twitch embeds use the actual deployed page hostname in the \`parent\` query parameter.
-
-## Security / remaining work
-- Publishable key is designed for browser use; RLS is the security boundary.
-- Never put service_role / secret keys into HTML or JavaScript.
-- Per-clip passcode validation is not yet enabled; it must be implemented through a server-side Supabase Edge Function or carefully rate-limited server RPC. \`requires_code\` rows are not returned to public visitors by RLS.
-- The opened counter is stored locally in each visitor's browser.
+## Важливо
+- Залишай усі 31 об'єкти в масиві та не повторюй номери \`day\`.
+- Для Twitch використовуй посилання на Twitch Clip, не URL каналу/стріму. Вбудовування Twitch працює на опублікованому домені через параметр \`parent\`.
+- Для YouTube можуть бути вимкнені вбудовування з боку автора; у такому разі користувач зможе перейти до оригіналу лише якщо додано fallback-посилання у майбутній версії.
+- Це публічний сайт: URL з \`clips.json\` ідентифікує кліп, тому не використовуй приватні посилання.
+- \`availableAt\` — це лише дата показу в інтерфейсі, а не захист від доступу до прямого URL. Парольний доступ не підтримується у спрощеній версії.
