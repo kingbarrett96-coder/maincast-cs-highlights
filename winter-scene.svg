@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Maincast CS Highlights winter Counter-Strike scene">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#071426"/><stop offset=".55" stop-color="#14253a"/><stop offset="1" stop-color="#0b1421"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#284768" stop-opacity=".55"/><stop offset="1" stop-color="#07101c" stop-opacity="0"/></radialGradient>
+ <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#45546a"/><stop offset="1" stop-color="#17283a"/></linearGradient>
+ <linearGradient id="armor" x2="0" y2="1"><stop stop-color="#34455a"/><stop offset="1" stop-color="#101b2a"/></linearGradient>
+ <linearGradient id="tan" x2="0" y2="1"><stop stop-color="#a68a65"/><stop offset="1" stop-color="#4d453c"/></linearGradient>
+ <linearGradient id="red" x2="0" y2="1"><stop stop-color="#f04449"/><stop offset="1" stop-color="#861b2b"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="15"/></filter>
+ <filter id="shadow"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<ellipse cx="800" cy="440" rx="680" ry="430" fill="url(#glow)"/>
+<!-- distant winter map -->
+<path d="M0 210 170 115 285 150 390 95 510 174 610 122 760 185 890 135 1010 180 1130 105 1280 160 1410 94 1600 170V650H0Z" fill="#101f32"/>
+<path d="M0 290 160 225 260 254 355 190 465 250 575 205 675 267 780 225 900 268 1015 205 1150 250 1285 190 1425 248 1600 220V680H0Z" fill="#20344b" opacity=".72"/>
+<!-- left castle -->
+<path d="M0 135H255V900H0Z" fill="url(#stone)"/><path d="M0 135 42 84 84 135 84 105 126 55 168 105 168 135 210 90 255 135" fill="#526276"/>
+<path d="M20 200H235M20 380H235M20 570H235M20 760H235" stroke="#768294" opacity=".24" stroke-width="7"/>
+<g fill="#f8bd68"><rect x="42" y="250" width="31" height="57" rx="5"/><rect x="142" y="250" width="31" height="57" rx="5"/><rect x="42" y="444" width="31" height="57" rx="5"/><rect x="142" y="444" width="31" height="57" rx="5"/></g>
+<!-- right castle -->
+<path d="M1340 122H1600V900H1340Z" fill="url(#stone)"/><path d="M1320 122 1360 74 1400 122 1400 93 1445 35 1490 93 1490 122 1545 75 1600 122" fill="#536276"/>
+<path d="M1360 215H1585M1360 390H1585M1360 570H1585M1360 760H1585" stroke="#77869a" opacity=".22" stroke-width="7"/>
+<g fill="#f9c775"><rect x="1400" y="255" width="34" height="58" rx="5"/><rect x="1510" y="255" width="34" height="58" rx="5"/><rect x="1400" y="450" width="34" height="58" rx="5"/><rect x="1510" y="450" width="34" height="58" rx="5"/></g>
+<!-- snowy floor -->
+<path d="M0 700Q270 650 520 710T1030 700T1600 680V900H0Z" fill="#a8bbc9" opacity=".22"/>
+<path d="M0 780Q300 730 580 795T1100 775T1600 760" fill="none" stroke="#e4eef5" stroke-width="10" opacity=".52"/>
+<!-- bombsite A marking -->
+<g transform="translate(1450 520) rotate(-8)" opacity=".68"><path d="M0 0h100v135H0Z" fill="#6d7682" stroke="#a6afbb" stroke-width="8"/><text x="50" y="82" fill="#a02d3b" font-family="Arial" font-weight="900" font-size="88" text-anchor="middle">A</text><path d="M20 115l60 0M50 95v40" stroke="#a02d3b" stroke-width="9"/></g>
+<!-- christmas tree -->
+<g transform="translate(92 205)">
+ <path d="M105 0 25 130h52L3 248h70L-20 370h260L165 248h70l-74-118h48Z" fill="#123d34" stroke="#266456" stroke-width="8"/>
+ <path d="M100 355v100h30V355" fill="#6c4935"/>
+ <path d="M25 140Q110 175 195 140M-2 255Q110 290 220 255M-8 355Q110 390 222 355" fill="none" stroke="#d8e7ed" stroke-width="9" opacity=".8"/>
+ <g fill="#f8c45e" stroke="#fff0c8" stroke-width="3"><circle cx="82" cy="100" r="9"/><circle cx="150" cy="145" r="10"/><circle cx="46" cy="215" r="9"/><circle cx="181" cy="250" r="9"/><circle cx="106" cy="290" r="10"/><circle cx="36" cy="325" r="8"/><circle cx="196" cy="340" r="8"/></g>
+ <g fill="#b72d38"><circle cx="145" cy="70" r="14"/><circle cx="32" cy="175" r="14"/><circle cx="190" cy="205" r="13"/><circle cx="70" cy="275" r="13"/><circle cx="153" cy="315" r="14"/></g>
+ <path d="m105-24 15 30 34 5-25 23 7 32-31-16-31 16 7-32-25-23 34-5Z" fill="#f8d77e" stroke="#fff1b0" stroke-width="4"/>
+</g>
+<!-- garland across top -->
+<path d="M0 30Q170 120 330 44T680 48T1030 44T1370 56T1600 15" fill="none" stroke="#163b31" stroke-width="24"/>
+<path d="M0 45Q170 135 330 60T680 63T1030 60T1370 70T1600 30" fill="none" stroke="#e3c68c" stroke-width="4"/>
+<g fill="#ffcf72" stroke="#fff0c0" stroke-width="3"><circle cx="100" cy="83" r="10"/><circle cx="265" cy="91" r="10"/><circle cx="430" cy="49" r="10"/><circle cx="590" cy="61" r="10"/><circle cx="760" cy="63" r="10"/><circle cx="930" cy="58" r="10"/><circle cx="1100" cy="62" r="10"/><circle cx="1270" cy="71" r="10"/><circle cx="1450" cy="61" r="10"/><circle cx="1560" cy="38" r="10"/></g>
+<g fill="#b92a38"><circle cx="175" cy="91" r="21"/><circle cx="510" cy="55" r="18"/><circle cx="1170" cy="68" r="20"/><circle cx="1510" cy="52" r="19"/></g>
+<!-- Maincast brand in top center -->
+<g transform="translate(490 105)">
+ <path d="M0 0v65l42-36 42 36V0L42 29Z" fill="#f2f4f7"/>
+ <path d="M0 0v65l42-36v-29Z" fill="#d92d3a"/>
+ <text x="105" y="55" fill="#f7f8fa" font-family="Arial,Helvetica,sans-serif" font-size="68" font-weight="900" letter-spacing="2">MAINCAST</text>
+ <path d="M102 78h422l-22 55H102Z" fill="#c62838"/>
+ <text x="302" y="119" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="900" font-style="italic" text-anchor="middle" letter-spacing="2">CS2 HIGHLIGHTS</text>
+ <path d="M475 13q12-40 42-25q16 8 13 32q-4 24-28 32" fill="#fff" opacity=".96"/>
+ <path d="M505 -9q12-29 35-10q13 12 4 37q-4 12-21 17" fill="#c62838"/>
+ <circle cx="530" cy="40" r="10" fill="#fff"/>
+</g>
+<text x="800" y="265" fill="#eef3f7" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="700" text-anchor="middle" letter-spacing="2">31 ДЕНЬ · 31 ХАЙЛАЙТ · COUNTER-STRIKE 2</text>
+<!-- CT operator left -->
+<g transform="translate(5 285)">
+ <path d="M35 615Q30 495 100 415Q155 360 255 365Q380 380 430 510L485 900H0Z" fill="url(#armor)" stroke="#667789" stroke-width="10"/>
+ <path d="M115 520Q175 470 300 510L375 650 235 730 65 650Z" fill="#26384b" stroke="#718397" stroke-width="8"/>
+ <path d="M105 645 0 725v175h220l50-205Z" fill="#172638" stroke="#506276" stroke-width="8"/>
+ <path d="M285 645q80-15 145 55l-35 85-120-27Z" fill="#334457" stroke="#79899a" stroke-width="8"/>
+ <!-- head and balaclava -->
+ <path d="M170 145Q200 90 285 112Q375 143 366 255L350 367Q300 432 204 382Q145 345 146 252Z" fill="#111d2a" stroke="#61758a" stroke-width="10"/>
+ <path d="M140 200Q130 67 255 55Q383 52 400 162L365 221Q305 180 178 236Z" fill="#25374b" stroke="#8091a2" stroke-width="10"/>
+ <path d="M160 168Q190 95 315 103L374 153 355 188Q251 160 171 222Z" fill="#101a28"/>
+ <path d="M173 222Q240 183 356 213L340 273Q260 255 174 275Z" fill="#172638"/>
+ <path d="M184 236Q214 219 250 225M285 225q32-7 58 8" stroke="#aab9c7" stroke-width="8" stroke-linecap="round"/>
+ <path d="M155 275Q245 320 354 280L340 366Q290 422 213 379Z" fill="#111a26" stroke="#596d82" stroke-width="7"/>
+ <path d="M177 306Q255 331 333 306" stroke="#40536a" stroke-width="7"/>
+ <!-- red winter scarf -->
+ <path d="M140 402Q235 438 361 389L424 504Q300 570 120 500Z" fill="url(#red)" stroke="#f06a6d" stroke-width="8"/>
+ <path d="M135 472q110 47 258-6" fill="none" stroke="#f9dfe0" stroke-width="9" opacity=".85"/>
+ <!-- M shoulder patch -->
+ <path d="M60 560h92v100H60Z" rx="12" fill="#0e1723" stroke="#93a3b4" stroke-width="6"/>
+ <path d="M78 580v62l27-22 27 22v-62l-27 22Z" fill="#f5f6f8"/><path d="M78 580v62l27-22v-40Z" fill="#d42a3a"/>
+ <!-- thumb up glove -->
+ <path d="M400 530q-8-40 15-57q19-13 31 5l-5 35q41-25 68-3q15 17-4 38l-55 55q-28 14-54-4Z" fill="#172638" stroke="#7b8da0" stroke-width="8"/>
+ <path d="M438 495q5-22 20-22" stroke="#aab8c4" stroke-width="5" fill="none"/>
+</g>
+<!-- T operator right -->
+<g transform="translate(1215 280)">
+ <path d="M70 620Q90 485 210 425Q310 390 410 450L410 900H0Z" fill="url(#tan)" stroke="#c1a783" stroke-width="9"/>
+ <path d="M55 550Q175 485 315 545L385 675 240 738 45 650Z" fill="#655642" stroke="#bca27e" stroke-width="8"/>
+ <path d="M110 635q-88 15-120 97l70 110 145-125Z" fill="#8e7658" stroke="#c2aa82" stroke-width="8"/>
+ <path d="M260 638q85-25 145 37l-15 95-145-28Z" fill="#78634c" stroke="#c7ad83" stroke-width="8"/>
+ <!-- head -->
+ <path d="M155 150Q170 73 268 88Q360 104 355 224L344 350Q286 410 201 365Q142 322 143 240Z" fill="#151b20" stroke="#93866f" stroke-width="9"/>
+ <path d="M126 160Q130 67 244 53Q359 55 382 157L352 202Q267 172 147 207Z" fill="#382f2c" stroke="#a39274" stroke-width="9"/>
+ <path d="M144 222Q235 181 353 218L334 295Q247 316 164 281Z" fill="#0c131b"/>
+ <path d="M178 235h45M269 235h48" stroke="#d1c3a6" stroke-width="7" stroke-linecap="round"/>
+ <path d="M205 323q57 20 111-3" stroke="#785d4c" stroke-width="8" fill="none"/>
+ <!-- antlers -->
+ <path d="M180 100q-36-38-23-75m23 75q-3-50 26-72m-12 70q27-39 59-35M322 100q36-38 24-75m-24 75q3-50-26-72m12 70q-27-39-59-35" fill="none" stroke="#b78e5a" stroke-width="12" stroke-linecap="round"/>
+ <!-- red nose -->
+ <circle cx="249" cy="274" r="16" fill="#c9353e"/>
+ <!-- crossed arms -->
+ <path d="M73 510q110 55 250 80l-26 75Q164 640 56 590Z" fill="#b89a73" stroke="#d4bf9e" stroke-width="9"/>
+ <path d="M318 500Q230 558 105 625l45 76q127-75 210-145Z" fill="#a58a68" stroke="#d4bf9e" stroke-width="9"/>
+ <!-- CS2 crate and M patch -->
+ <path d="M255 697h155v160H255Z" fill="#332f2b" stroke="#a18d70" stroke-width="8"/>
+ <path d="M280 728h105v92H280Z" fill="#1c2732" stroke="#8c9aa5" stroke-width="5"/>
+ <path d="M300 745v60l33-23 33 23v-60l-33 24Z" fill="#f0f1f2"/><path d="M300 745v60l33-23v-37Z" fill="#d22c3b"/>
+</g>
+<!-- presents -->
+<g stroke="#eed8b2" stroke-width="7"><path d="M10 800h180v100H10Z" fill="#a82135"/><path d="M85 800v100M10 842h180" fill="none"/><path d="M1370 785h185v115h-185Z" fill="#a82135"/><path d="M1445 785v115M1370 834h185" fill="none"/></g>
+<g fill="#e6c783"><path d="M90 800q-44-45-52-2q-2 27 52 2q50-45 60-4q4 26-60 4Z"/><path d="M1460 785q-45-45-55-2q-2 27 55 2q50-45 60-4q4 26-60 4Z"/></g>
+<!-- falling snow -->
+<g fill="#eef7fb" opacity=".78">
+<circle cx="60" cy="190" r="4"/><circle cx="430" cy="180" r="3"/><circle cx="570" cy="290" r="4"/><circle cx="1020" cy="200" r="3"/><circle cx="1180" cy="310" r="4"/><circle cx="1550" cy="280" r="3"/><circle cx="820" cy="410" r="3"/><circle cx="720" cy="690" r="4"/><circle cx="1140" cy="720" r="3"/><circle cx="300" cy="735" r="4"/><circle cx="1300" cy="570" r="3"/><circle cx="930" cy="800" r="4"/>
+</g>
+</svg>
