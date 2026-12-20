@@ -1,26 +1,34 @@
 # Maincast CS Highlights
 
-Публічний календар із 31 віконцем для CS2-хайлайтів.
+31-day Counter-Strike 2 highlights calendar with a Supabase-backed admin page.
 
-## Поточна структура
-- \`index.html\` — клієнтська сторінка календаря.
-- \`clips.json\` — початкові демонстраційні дані.
-- \`supabase/schema.sql\` — початкова схема БД, політики RLS та 31 слот.
+## Files
+- \`index.html\` — public calendar.
+- \`admin.html\` — admin login and clip editor.
+- \`config.js\` — public Supabase Project URL and publishable key.
+- \`config.example.js\` — safe config template.
+- \`clips.json\` — optional fallback/demo data.
+- \`supabase/schema.sql\` — database schema and row-level security.
 
-## Supabase setup
-1. Створи Supabase-проєкт на Free plan.
-2. Відкрий SQL Editor → New query.
-3. Скопіюй і виконай увесь файл \`supabase/schema.sql\`.
-4. У Authentication створи користувача адміністратора (email + password).
-5. Після створення користувача додай його UUID у \`public.admin_users\` через SQL Editor:
-   \`insert into public.admin_users (user_id) values ('AUTH-USER-UUID');\`
-6. Для браузерного клієнта використовуй тільки Project URL і publishable key (\`sb_publishable_...\`). Ніколи не додавай secret key / service_role до HTML, GitHub або повідомлень.
+## Supabase configuration
+1. Copy \`config.example.js\` to \`config.js\`.
+2. Set \`supabaseUrl\` to your Supabase Project URL.
+3. Set \`publishableKey\` to your Supabase publishable key (\`sb_publishable_...\`) or legacy anon key.
+4. Do not put the secret or service_role key in the browser.
+5. Make sure your admin user UUID is present in \`public.admin_users\`.
 
-## Безпека
-- Public RLS policy дозволяє читати лише вже опубліковані, не приховані кліпи без коду.
-- Тільки користувачі з \`public.admin_users\` можуть створювати, редагувати й видаляти кліпи.
-- Коди доступу зберігаються окремо в схемі \`private\`; їхню перевірку треба виконувати серверною функцією, не відкривати хеші публічному клієнту.
-- Supabase Free projects можуть призупинятися після тижня низької активності.
+## Usage
+- Public calendar: \`/\`
+- Admin panel: \`/admin.html\`
+- Admin panel uses Supabase Auth email/password and calls \`public.is_admin()\`.
+- Public view reads only rows visible under the RLS select policy.
+- Admin can edit clip title, source type, URL, description, availability date, and hidden status.
 
-## Cloudflare
-Сайт зараз доступний на \`maincast-cs-highlights.kingbarrett96.workers.dev\`. У Worker автоматично використовується фактичний hostname у параметрі Twitch \`parent\`.
+## Twitch
+Twitch embeds use the actual deployed page hostname in the \`parent\` query parameter.
+
+## Security / remaining work
+- Publishable key is designed for browser use; RLS is the security boundary.
+- Never put service_role / secret keys into HTML or JavaScript.
+- Per-clip passcode validation is not yet enabled; it must be implemented through a server-side Supabase Edge Function or carefully rate-limited server RPC. \`requires_code\` rows are not returned to public visitors by RLS.
+- The opened counter is stored locally in each visitor's browser.
