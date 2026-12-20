@@ -1,6 +1,5 @@
-// Public browser configuration only. It is safe for these two values to be visible in the site source.
-// Never place Supabase secret or service_role keys in this file.
+// Public browser configuration only. Never add a Supabase secret/service_role key here.
 window.MCH_CONFIG = {
-  supabaseUrl: "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE",
-  publishableKey: "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE"
+  supabaseUrl: "https://yulsallcszuayjexjiqo.supabase.co",
+  publishableKey: "sb_publishable_LFZOOglPNjvpf4R9RoO9-Q_IRyAOCUx"
 };
