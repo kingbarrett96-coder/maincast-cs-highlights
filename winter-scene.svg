@@ -41,16 +41,11 @@
 <path d="M0 45Q170 135 330 60T680 63T1030 60T1370 70T1600 30" fill="none" stroke="#e3c68c" stroke-width="4"/>
 <g fill="#ffcf72" stroke="#fff0c0" stroke-width="3"><circle cx="100" cy="83" r="10"/><circle cx="265" cy="91" r="10"/><circle cx="430" cy="49" r="10"/><circle cx="590" cy="61" r="10"/><circle cx="760" cy="63" r="10"/><circle cx="930" cy="58" r="10"/><circle cx="1100" cy="62" r="10"/><circle cx="1270" cy="71" r="10"/><circle cx="1450" cy="61" r="10"/><circle cx="1560" cy="38" r="10"/></g>
 <g fill="#b92a38"><circle cx="175" cy="91" r="21"/><circle cx="510" cy="55" r="18"/><circle cx="1170" cy="68" r="20"/><circle cx="1510" cy="52" r="19"/></g>
-<!-- Maincast brand in top center -->
-<g transform="translate(490 105)">
- <path d="M0 0v65l42-36 42 36V0L42 29Z" fill="#f2f4f7"/>
- <path d="M0 0v65l42-36v-29Z" fill="#d92d3a"/>
- <text x="105" y="55" fill="#f7f8fa" font-family="Arial,Helvetica,sans-serif" font-size="68" font-weight="900" letter-spacing="2">MAINCAST</text>
- <path d="M102 78h422l-22 55H102Z" fill="#c62838"/>
- <text x="302" y="119" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="900" font-style="italic" text-anchor="middle" letter-spacing="2">CS2 HIGHLIGHTS</text>
- <path d="M475 13q12-40 42-25q16 8 13 32q-4 24-28 32" fill="#fff" opacity=".96"/>
- <path d="M505 -9q12-29 35-10q13 12 4 37q-4 12-21 17" fill="#c62838"/>
- <circle cx="530" cy="40" r="10" fill="#fff"/>
+<!-- Maincast standard wordmark: white MAINCAST with the red play accent -->
+<g transform="translate(525 96)">
+ <path d="M0 0 L22 22 L43 0 L62 0 L62 70 L43 70 L43 24 L22 46 L0 24 L0 70 L-19 70 L-19 0 Z" fill="#f7f8fa"/>
+ <path d="M-19 38 L3 58 L-19 79 Z" fill="#e52b3b"/>
+ <text x="88" y="58" fill="#f7f8fa" font-family="Arial,Helvetica,sans-serif" font-size="72" font-weight="900" letter-spacing="1.1">MAINCAST</text>
 </g>
 <text x="800" y="265" fill="#eef3f7" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="700" text-anchor="middle" letter-spacing="2">31 ДЕНЬ · 31 ХАЙЛАЙТ · COUNTER-STRIKE 2</text>
 <!-- CT operator left -->
